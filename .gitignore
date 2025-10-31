@@ -1,0 +1,37 @@
+# macOS / OneDrive
+.DS_Store
+.AppleDouble
+Thumbs.db
+~$*
+*.tmp
+*.bak
+
+# Python cache and virtual envs
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+.env
+venv/
+.venv/
+*.egg-info/
+
+# Model outputs and data
+data/outputs/
+*.csv
+*.npy
+*.npz
+*.pkl
+*.h5
+*.sav
+
+# Results / logs
+*.out
+*.log
+
+# IDEs / editors
+.vscode/
+.idea/
+*.swp
+

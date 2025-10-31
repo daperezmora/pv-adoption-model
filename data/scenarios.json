@@ -1,0 +1,137 @@
+{
+  "scenarios": [
+    {
+      "name": "baseline",
+      "code": "BL",
+      "description": "Reference baseline: neutral policies, moderate inertia, feasibility gates from literature.",
+      "params": {
+        "n_agents": 300,
+        "alpha0": -3.0,
+        "alpha1": 2.6,
+        "I_min": 0.35,
+        "EF_min": 0.30,
+        "review_cooldown_months": 6,
+        "sat_strength": 1.0,
+        "peer_learning": false,
+        "weighted_peers": false,
+        "state_update_mode": false,
+        "p_FI": 0.25,
+        "p_GUp": 0.25,
+        "p_Peer": 0.35,
+        "p_innovators": 0.0015
+      },
+      "base_seed": 42,
+      "replicates": 10
+    },
+    {
+      "name": "policy_on",
+      "code": "PO",
+      "description": "Enabling environment: stronger learning and state updates. Represents active incentives/awareness programs; expect faster diffusion.",
+      "params": {
+        "n_agents": 300,
+        "alpha0": -3.0,
+        "alpha1": 2.6,
+        "I_min": 0.35,
+        "EF_min": 0.30,
+        "review_cooldown_months": 6,
+        "sat_strength": 1.0,
+        "state_update_mode": true,
+        "peer_learning": true,
+        "weighted_peers": true,
+        "p_FI": 0.25,
+        "p_GUp": 0.25,
+        "p_Peer": 0.35,
+        "p_innovators": 0.0015
+      },
+      "base_seed": 50,
+      "replicates": 10
+    },
+    {
+      "name": "cooldown3_sat05",
+      "code": "CD3S05",
+      "description": "Behavioral reinforcement: 3-month cooldown after decision review; saturation factor 0.5 limits peer effect intensity, modeling bounded social imitation.",
+      "params": {
+        "n_agents": 300,
+        "alpha0": -3.0,
+        "alpha1": 2.6,
+        "I_min": 0.30,
+        "EF_min": 0.25,
+        "review_cooldown_months": 3,
+        "sat_strength": 0.5,
+        "peer_learning": false,
+        "weighted_peers": false,
+        "state_update_mode": false,
+        "p_FI": 0.25,
+        "p_GUp": 0.25,
+        "p_Peer": 0.35,
+        "p_innovators": 0.0015
+      },
+      "base_seed": 60,
+      "replicates": 10
+    },
+    {
+      "name": "strict_feasibility",
+      "code": "SF",
+      "description": "Restrictive feasibility: higher economic and technical thresholds (e.g., stricter energy factor and income cutoffs). Reflects conservative project screening.",
+      "params": {
+        "n_agents": 300,
+        "alpha0": -3.2,
+        "alpha1": 3.0,
+        "I_min": 0.35,
+        "EF_min": 0.30,
+        "review_cooldown_months": 6,
+        "sat_strength": 1.0,
+        "peer_learning": false,
+        "weighted_peers": false,
+        "state_update_mode": false,
+        "p_FI": 0.25,
+        "p_GUp": 0.25,
+        "p_Peer": 0.35,
+        "p_innovators": 0.0015
+      },
+      "base_seed": 70,
+      "replicates": 10
+    },
+    {
+      "name": "pessimistic_constraints",
+      "code": "PES",
+      "description": "Pessimistic lower-bound: slow reevaluation, strict feasibility, weak social diffusion. Represents capacity/credit limits and low-policy support; expect slow uptake and low plateau.",
+      "params": {
+        "n_agents": 300,
+        "alpha0": -3.5,
+        "alpha1": 2.5,
+        "I_min": 0.40,
+        "EF_min": 0.35,
+        "review_cooldown_months": 6,
+        "sat_strength": 0.8,
+        "peer_learning": false,
+        "weighted_peers": false,
+        "state_update_mode": false,
+        "p_FI": 0.25,
+        "p_GUp": 0.25,
+        "p_Peer": 0.35,
+        "p_innovators": 0.0015
+      },
+      "base_seed": 80,
+      "replicates": 10,
+      "tags": ["lower-bound", "constraints", "robustness"]
+    },
+    {
+      "name": "sweep_sat",
+      "code": "SW",
+      "grid": {
+        "sat_strength": [0.3, 0.5, 0.7],
+        "review_cooldown_months": [3, 6]
+      },
+      "base_seed": 100,
+      "replicates": 0
+    },
+    {
+      "name": "baseline_noise_test",
+      "code": "BNT",
+      "params": {},
+      "base_seed": 42,
+      "replicates": 0
+    }
+  ]
+}
