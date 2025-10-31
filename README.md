@@ -1,6 +1,6 @@
 # Reproducible Agent-Based Modeling of Residential PV Adoption in Community Microgrids
 
-**Author:** Daniel Perez Mora  
+**Author:** Daniel Alejandro Perez de la Mora  
 **Institution:** Universidad Iberoamericana, A.C.  
 **Repository:** [https://github.com/daperezmora/pv-adoption-model](https://github.com/daperezmora/pv-adoption-model)  
 **License:** MIT License  
